@@ -127,6 +127,10 @@ class Config implements ArrayAccess
      */
     public function parseDomain(): string
     {
+        if ($this->get('site') === 'hddolby' && (!$this->mirror || in_array(rtrim($this->mirror, '/'), ['hddolby.com', 'www.hddolby.com'], true))) {
+            return 'https://www.uhddolby.com';
+        }
+
         $protocol = $this->is_https ? 'https://' : 'http://';
         $host = $this->mirror ?: $this->base_url;
         return $protocol . rtrim($host, '/');
